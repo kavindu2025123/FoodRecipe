@@ -62,6 +62,12 @@ export default function RecipesFormScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
+      <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={styles.backButton}
+        >
+        <Text style={styles.backButtonText}>← Back</Text>
+        </TouchableOpacity>
       <TextInput
         placeholder="Title"
         value={title}
@@ -131,5 +137,18 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: "#fff",
     fontWeight: "bold",
+  },
+  backButton: {
+    marginBottom: hp(2),
+    padding: 10,
+    backgroundColor: "#e5e7eb",
+    width: 80,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  
+  backButtonText: {
+    color: "#111827",
+    fontWeight: "600",
   },
 });
