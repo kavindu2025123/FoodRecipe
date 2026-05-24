@@ -28,7 +28,9 @@ import {
     );
     console.log('favoriteRecipe from custom',favoriteRecipe);
     
-    const isFavourite = favoriteRecipe.includes(recipe.idCategory); // Adjust this according to your recipe structure
+    const isFavourite = favoriteRecipe?.some(
+        (item) => item.idCategory === recipe.idCategory
+      );
   
     if (!recipe) {
       return (
@@ -96,12 +98,12 @@ import {
       justifyContent: "center",
     },
     recipeImage: {
-      width: wp(98),
-      height: hp(50),
-      borderRadius: 35,
-      borderBottomLeftRadius: 40,
-      borderBottomRightRadius: 40,
-      marginTop: 4,
+        width: wp(98),
+        height: hp(35),
+        borderRadius: 35,
+        borderBottomLeftRadius: 40,
+        borderBottomRightRadius: 40,
+        marginTop: 4,
     },
     contentContainer: {
       paddingHorizontal: wp(4),
